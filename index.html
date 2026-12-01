@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101411">
+  <title>My body — личный фитнес-план</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="My body"><span class="brand-mark">M</span><span>my body<span class="brand-dot">.</span></span></a>
+      <div class="today" id="todayLabel"></div>
+      <button class="icon-btn" id="settingsBtn" aria-label="Настройки">⚙</button>
+    </header>
+
+    <main>
+      <section class="hero card">
+        <div class="hero-copy">
+          <div class="eyebrow">ТВОЙ ПУТЬ · ТВОЙ ТЕМП</div>
+          <h1>Становись<br><em>сильнее.</em></h1>
+          <p>Маленькие действия каждый день превращаются в большой результат.</p>
+          <button class="primary-btn" data-tab="workouts">К плану тренировок <span>↗</span></button>
+        </div>
+        <div class="hero-orbit"><div class="orbit-ring"></div><div class="orbit-core">MB</div><span class="orbit-label">YOUR<br>BODY</span></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card card"><span class="stat-label">ТЕКУЩИЙ ВЕС</span><div class="stat-value"><span id="currentWeight">—</span><small>кг</small></div><span class="stat-foot" id="weightChange">Добавь первое измерение</span></article>
+        <article class="stat-card card"><span class="stat-label">ЦЕЛЬ</span><div class="stat-value"><span id="goalWeight">—</span><small>кг</small></div><span class="stat-foot">Твоя личная цель</span></article>
+        <article class="stat-card card"><span class="stat-label">ВЫПОЛНЕНО</span><div class="stat-value"><span id="doneCount">0</span><small>дней</small></div><span class="stat-foot">Отмечено в календаре</span></article>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading"><div><div class="eyebrow">СЕГОДНЯ</div><h2>Твой фокус</h2></div><span class="date-pill" id="datePill"></span></div>
+        <div class="focus-list card" id="todayTasks"></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading"><div><div class="eyebrow">ТВОЯ СИСТЕМА</div><h2>Разделы</h2></div></div>
+        <div class="feature-grid">
+          <button class="feature-card card" data-tab="workouts"><span class="feature-icon">↗</span><strong>Тренировки</strong><small>План и отметки</small></button>
+          <button class="feature-card card" data-tab="nutrition"><span class="feature-icon">◒</span><strong>Рацион</strong><small>Меню и питание</small></button>
+          <button class="feature-card card" data-tab="weight"><span class="feature-icon">⌁</span><strong>График веса</strong><small>Динамика и цель</small></button>
+          <button class="feature-card card" data-tab="habits"><span class="feature-icon">✓</span><strong>Привычки</strong><small>Ежедневный чек-лист</small></button>
+          <button class="feature-card card" data-tab="shopping"><span class="feature-icon">▤</span><strong>Покупки</strong><small>Список продуктов</small></button>
+          <button class="feature-card card" data-tab="calories"><span class="feature-icon">◉</span><strong>Калории</strong><small>Расчёт потребности</small></button>
+          <button class="feature-card card" data-tab="photos"><span class="feature-icon">▧</span><strong>Фото прогресса</strong><small>Личная галерея</small></button>
+        </div>
+      </section>
+
+      <section class="section-block quote-card card">
+        <div class="quote-mark">“</div><p>Не нужно быть идеальным. Нужно продолжать.</p><span>MY BODY · DAILY REMINDER</span>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home"><span>⌂</span>Главная</button>
+      <button class="nav-item" data-tab="workouts"><span>↗</span>Тренировки</button>
+      <button class="nav-item" data-tab="nutrition"><span>◒</span>Рацион</button>
+      <button class="nav-item" data-tab="weight"><span>⌁</span>Прогресс</button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h2 id="modalTitle">Раздел</h2><button class="icon-btn" id="closeModal">×</button></div>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
